@@ -1,0 +1,80 @@
+# ============================================================================
+# Ads Creatives Pro - Cadastro de Clientes (template)
+# ============================================================================
+#
+# 1. Copie este arquivo: cp clientes.yaml.example clientes.yaml
+# 2. Substitua os placeholders pelos seus dados reais
+# 3. clientes.yaml está no .gitignore - não vai pro repo (contém IDs de
+#    contas, que são considerados sensíveis)
+#
+# Estrutura:
+#   clientes.<slug>             — cliente raiz (agência, marca, empresa)
+#     nome                      — nome de exibição
+#     descricao                 — descrição livre
+#     cor_principal             — hex da cor da marca
+#     logo_url                  — URL do logo (usado no header do relatório)
+#     perfis                    — lista de perfis/artistas/sub-marcas
+#       - slug                  — identificador único (kebab-case)
+#         nome                  — nome de exibição
+#         show                  — descrição do produto/show/campanha
+#         genero                — categoria (Stand-up, Cristão, Infantil, etc)
+#         instagram             — handle @
+#         instagram_id          — ID numérico (auto-extraído se vazio)
+#         contas                — lista de contas de anúncio Meta
+#           - id                — act_XXXXXXXXX
+#             tipo              — rótulo livre (LC, PP, BOLETO, main, etc)
+#             nome              — nome da conta no Business Manager
+#         brand                 — identidade visual (auto-extraída do IG)
+#           color_primary       — hex
+#           color_secondary     — hex
+#           color_accent        — hex
+#           avatar_url          — URL do avatar IG
+#           bio                 — bio do perfil IG
+#
+# ============================================================================
+
+clientes:
+
+  meu-cliente:
+    nome: "Nome do Cliente"
+    descricao: "Descrição do cliente / agência / marca"
+    cor_principal: "#0a0a0f"
+    cor_destaque: "#FFFFFF"
+    logo_url: "https://exemplo.com/logo.png"
+    notas: |
+      Notas internas sobre o cliente (não vão pro relatório).
+      Ex: regras de negócio, contexto importante, etc.
+
+    perfis:
+
+      - slug: artista-um
+        nome: "Artista Um"
+        show: "Tour 2026"
+        genero: "Stand-up Comedy"
+        instagram: "@artista_um"
+        instagram_id: ""  # auto-extraído ao rodar fetch_brand_identity.py
+        contas:
+          - { id: "act_XXXXXXXXX", tipo: "main", nome: "Conta principal" }
+          - { id: "act_YYYYYYYYY", tipo: "secondary", nome: "Conta secundária" }
+        brand:
+          color_primary: ""    # auto-extraído (ex: "#8B5CF6")
+          color_secondary: ""  # auto
+          color_accent: ""     # auto
+          avatar_url: ""       # auto
+          bio: ""              # auto
+
+      - slug: artista-dois
+        nome: "Artista Dois"
+        show: "Show ABC"
+        genero: "Música"
+        instagram: "@artista_dois"
+        contas:
+          - { id: "act_ZZZZZZZZZ", tipo: "main", nome: "Conta única" }
+        brand:
+          color_primary: ""
+          color_secondary: ""
+          color_accent: ""
+          avatar_url: ""
+          bio: ""
+
+  # Adicione mais clientes seguindo o mesmo padrão.

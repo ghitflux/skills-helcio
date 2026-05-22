@@ -1,0 +1,89 @@
+# ============================================================================
+# Secrets & Credentials - NUNCA committar
+# ============================================================================
+*.env
+.env
+.env.*
+!.env.example
+secrets/
+secrets.*
+*token*
+*secret*
+*credentials*
+*.key
+*.pem
+
+# ============================================================================
+# Dados de clientes - NÃO publicar
+# ============================================================================
+# Dados específicos de clientes ficam em data/ por skill (gitignored)
+**/data/
+**/data/*
+!**/data/.gitkeep
+
+# Backups locais do clientes.yaml
+clientes.yaml.bak
+clientes.yaml.tmp
+**/clientes.yaml.bak
+**/clientes.yaml.tmp
+# clientes.yaml real fica local - publicar só .example
+clientes.yaml
+!clientes.yaml.example
+
+# ============================================================================
+# Python
+# ============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.pyre/
+.coverage
+htmlcov/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# ============================================================================
+# Virtual envs
+# ============================================================================
+.venv/
+venv/
+env/
+ENV/
+
+# ============================================================================
+# IDE
+# ============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+.claude/
+
+# ============================================================================
+# OS
+# ============================================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================================================
+# Artefatos gerados (relatórios HTML, imagens baixadas)
+# ============================================================================
+output/
+relatorios/
+*.html
+!templates/*.html
+*.pdf
+
+# ============================================================================
+# Avatars/imagens baixadas localmente
+# ============================================================================
+**/avatars/*
+!**/avatars/.gitkeep
